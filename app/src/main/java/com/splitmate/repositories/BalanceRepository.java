@@ -2,6 +2,7 @@ package com.splitmate.repositories;
 
 import android.content.Context;
 import com.splitmate.database.DatabaseProvider;
+import com.splitmate.database.GroupDao;
 import com.splitmate.database.SplitMateDao;
 import com.splitmate.database.SplitMateDatabase;
 import com.splitmate.models.Friend;
@@ -15,13 +16,16 @@ public class BalanceRepository {
     private static final ExecutorService IO = Executors.newFixedThreadPool(2);
     private final SplitMateDatabase database;
     private final SplitMateDao dao;
+    private final GroupDao groupDao;
 
     public interface Result<T> { void onResult(T value); }
     public interface Completion { void onComplete(); }
+    public interface DeleteFriendResult { void onComplete(boolean deleted, String error); }
 
     public BalanceRepository(Context context) {
         database = DatabaseProvider.get(context);
         dao = database.dao();
+        groupDao = database.groupDao();
     }
 
     public void getFriends(Result<List<Friend>> callback) {
@@ -32,8 +36,22 @@ public class BalanceRepository {
         IO.execute(() -> { dao.insertFriend(new Friend(name)); callback.onComplete(); });
     }
 
-    public void deleteFriend(int friendId, Completion callback) {
-        IO.execute(() -> { dao.deleteFriend(friendId); callback.onComplete(); });
+    public void deleteFriend(int friendId, DeleteFriendResult callback) {
+        IO.execute(() -> {
+            boolean deleted = false;
+            String errorMessage = null;
+            try {
+                if (groupDao.countGroupHistoryForFriend(friendId) > 0) {
+                    errorMessage = "This friend has group history. Remove or archive the group instead; their history is preserved.";
+                } else {
+                    deleted = dao.deleteFriend(friendId) == 1;
+                    if (!deleted) errorMessage = "Friend could not be deleted.";
+                }
+            } catch (RuntimeException error) {
+                errorMessage = error.getMessage() == null ? "Friend could not be deleted." : error.getMessage();
+            }
+            callback.onComplete(deleted, errorMessage);
+        });
     }
 
     public void getFriendTransactions(int friendId, Result<List<FriendTransaction>> callback) {

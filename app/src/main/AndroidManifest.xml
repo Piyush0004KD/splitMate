@@ -4,6 +4,12 @@
         android:label="SplitMate"
         android:supportsRtl="true"
         android:theme="@style/Theme.SplitMate">
+        <activity android:name=".activities.GroupSettlementsActivity" android:exported="false" />
+        <activity android:name=".activities.GroupMemberBalanceActivity" android:exported="false" />
+        <activity android:name=".activities.GroupExpenseActivity" android:exported="false" />
+        <activity android:name=".activities.GroupDetailActivity" android:exported="false" />
+        <activity android:name=".activities.GroupFormActivity" android:exported="false" />
+        <activity android:name=".activities.GroupsActivity" android:exported="false" />
         <activity android:name=".activities.FriendDetailActivity" android:exported="false" />
         <activity android:name=".activities.MainActivity" android:exported="true">
             <intent-filter>

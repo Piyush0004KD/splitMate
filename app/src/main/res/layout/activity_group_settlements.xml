@@ -1,0 +1,36 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_arrow_back" app:title="Settlement details" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingBottom="24dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/record_payment"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp" android:layout_marginTop="12dp"
+                android:text="Record a payment" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp" android:paddingTop="4dp" android:paddingBottom="12dp"
+                android:text="Choose who paid and who received the payment. Either person can record it."
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="4dp"
+                android:text="Suggested payments" android:textSize="20sp" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/suggestions_container" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+            <TextView android:id="@+id/no_suggestions" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginHorizontal="16dp"
+                android:padding="16dp" android:text="Everyone is settled up."
+                android:textColor="?attr/colorOnSurfaceVariant" android:visibility="gone" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp" android:paddingTop="20dp" android:paddingBottom="4dp"
+                android:text="Payment history" android:textSize="20sp" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/settlements_container" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

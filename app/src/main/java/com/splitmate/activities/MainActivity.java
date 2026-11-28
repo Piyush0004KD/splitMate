@@ -2,11 +2,10 @@ package com.splitmate.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.InputType;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.MenuItem;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -15,54 +14,76 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.splitmate.R;
-import com.splitmate.adapters.FriendAdapter;
+import com.splitmate.adapters.HomeAdapter;
 import com.splitmate.models.Friend;
 import com.splitmate.repositories.BalanceCalculator;
 import com.splitmate.repositories.BalanceRepository;
-import java.util.List;
+import com.splitmate.repositories.GroupRepository;
+import com.splitmate.repositories.GroupSummary;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
     private final android.os.Handler mainHandler = new android.os.Handler();
     private BalanceRepository repository;
-    private FriendAdapter adapter;
-    private TextView owedTotal, oweTotal, empty;
+    private GroupRepository groupRepository;
+    private HomeAdapter adapter;
+    private TextView owedTotal, oweTotal;
     private RecyclerView friendsList;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         repository = new BalanceRepository(getApplicationContext());
+        groupRepository = new GroupRepository(getApplicationContext());
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         owedTotal = findViewById(R.id.owed_total);
         oweTotal = findViewById(R.id.owe_total);
-        empty = findViewById(R.id.empty_friends);
         friendsList = findViewById(R.id.friends_list);
         friendsList.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new FriendAdapter(this, new FriendAdapter.Listener() {
-            @Override public void onOpen(Friend friend) {
+        adapter = new HomeAdapter(this, new HomeAdapter.Listener() {
+            @Override public void onOpenFriend(Friend friend) {
                 Intent intent = new Intent(MainActivity.this, FriendDetailActivity.class);
                 intent.putExtra(FriendDetailActivity.EXTRA_FRIEND_ID, friend.id);
                 intent.putExtra(FriendDetailActivity.EXTRA_FRIEND_NAME, friend.name);
                 startActivity(intent);
             }
-            @Override public void onLongPress(Friend friend) { confirmDeleteFriend(friend); }
+            @Override public void onLongPressFriend(Friend friend) { confirmDeleteFriend(friend); }
+            @Override public void onOpenGroup(GroupSummary summary) {
+                Intent intent = new Intent(MainActivity.this, GroupDetailActivity.class);
+                intent.putExtra(GroupDetailActivity.EXTRA_GROUP_ID, summary.group.id);
+                startActivity(intent);
+            }
         });
         friendsList.setAdapter(adapter);
         FloatingActionButton add = findViewById(R.id.add_friend);
-        add.setOnClickListener(v -> showAddFriendDialog());
+        add.setOnClickListener(v -> showAddOptions(add));
     }
 
-    @Override protected void onResume() { super.onResume(); loadFriends(); }
+    @Override protected void onResume() {
+        super.onResume();
+        loadFriends();
+        loadGroups();
+    }
 
     private void loadFriends() {
         repository.getFriends(friends -> mainHandler.post(() -> {
-            adapter.submit(friends);
+            adapter.submitFriends(friends);
             owedTotal.setText(String.format(Locale.getDefault(), "%.2f", BalanceCalculator.totalOwedToMe(friends)));
             oweTotal.setText(String.format(Locale.getDefault(), "%.2f", BalanceCalculator.totalIOwe(friends)));
-            empty.setVisibility(friends.isEmpty() ? View.VISIBLE : View.GONE);
-            friendsList.setVisibility(friends.isEmpty() ? View.INVISIBLE : View.VISIBLE);
+        }));
+    }
+
+    private void loadGroups() {
+        groupRepository.getGroupSummaries((groups, error) -> mainHandler.post(() -> {
+            if (isFinishing()) return;
+            if (error != null) {
+                new MaterialAlertDialogBuilder(this).setTitle("Couldn't load groups")
+                        .setMessage(error.getMessage() == null ? "Please try again." : error.getMessage())
+                        .setPositiveButton("OK", null).show();
+                return;
+            }
+            adapter.submitGroups(groups);
         }));
     }
 
@@ -74,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
         TextInputEditText input = new TextInputEditText(inputLayout.getContext());
         input.setSingleLine(true);
         inputLayout.addView(input);
-        android.widget.FrameLayout container = new FrameLayout(this);
+        android.widget.FrameLayout container = new android.widget.FrameLayout(this);
         container.setPadding(dp(20), 0, dp(20), 0);
         container.addView(inputLayout);
         androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
@@ -92,11 +113,32 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    private void showAddOptions(FloatingActionButton anchor) {
+        PopupMenu menu = new PopupMenu(this, anchor);
+        MenuItem addFriend = menu.getMenu().add("Add friend");
+        addFriend.setOnMenuItemClickListener(item -> {
+            showAddFriendDialog();
+            return true;
+        });
+        MenuItem createGroup = menu.getMenu().add("Create group");
+        createGroup.setOnMenuItemClickListener(item -> {
+            startActivity(new Intent(this, GroupFormActivity.class));
+            return true;
+        });
+        menu.show();
+    }
+
     private void confirmDeleteFriend(Friend friend) {
         new MaterialAlertDialogBuilder(this).setTitle("Delete Friend")
                 .setMessage("Are you sure you want to delete " + friend.name + "? All transaction history will be lost.")
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Delete", (dialog, which) -> repository.deleteFriend(friend.id, this::loadFriends))
+                .setPositiveButton("Delete", (dialog, which) -> repository.deleteFriend(friend.id,
+                        (deleted, error) -> mainHandler.post(() -> {
+                            if (deleted) loadFriends();
+                            else new MaterialAlertDialogBuilder(this).setTitle("Couldn't delete friend")
+                                    .setMessage(error == null ? "Friend could not be deleted." : error)
+                                    .setPositiveButton("OK", null).show();
+                        })))
                 .show();
     }
 

@@ -35,18 +35,13 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-    <View android:layout_width="match_parent" android:layout_height="1dp"
-        android:layout_marginHorizontal="16dp" android:background="?attr/colorOutlineVariant" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/friends_list"
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:clipToPadding="false" android:paddingBottom="88dp" />
-        <TextView android:id="@+id/empty_friends" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:layout_gravity="center"
-            android:text="No friends added yet." android:visibility="gone" />
     </FrameLayout>
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/add_friend" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_gravity="end" android:layout_margin="20dp"
-        android:contentDescription="Add friend" app:srcCompat="@android:drawable/ic_menu_add" />
+        android:contentDescription="Add friend or group" app:srcCompat="@android:drawable/ic_menu_add" />
 </LinearLayout>
