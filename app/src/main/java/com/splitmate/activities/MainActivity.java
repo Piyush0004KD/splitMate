@@ -15,6 +15,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.splitmate.R;
 import com.splitmate.adapters.HomeAdapter;
+import com.splitmate.auth.LocalAccountStore;
 import com.splitmate.models.Friend;
 import com.splitmate.repositories.BalanceCalculator;
 import com.splitmate.repositories.BalanceRepository;
@@ -32,11 +33,18 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!new LocalAccountStore(this).isSignedIn()) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_main);
         repository = new BalanceRepository(getApplicationContext());
         groupRepository = new GroupRepository(getApplicationContext());
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        findViewById(R.id.profile_button).setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
         owedTotal = findViewById(R.id.owed_total);
         oweTotal = findViewById(R.id.owe_total);
         friendsList = findViewById(R.id.friends_list);

@@ -12,8 +12,14 @@ public interface SplitMateDao {
     @Insert
     long insertFriend(Friend friend);
 
-    @Query("SELECT * FROM friends ORDER BY name ASC")
+    @Query("SELECT * FROM friends WHERE is_self = 0 ORDER BY name ASC")
     List<Friend> getAllFriends();
+
+    @Query("SELECT * FROM friends ORDER BY is_self DESC, name ASC")
+    List<Friend> getGroupCandidates();
+
+    @Query("SELECT * FROM friends WHERE is_self = 1 LIMIT 1")
+    Friend getSelfFriend();
 
     @Query("SELECT * FROM friends WHERE id = :friendId LIMIT 1")
     Friend getFriend(int friendId);

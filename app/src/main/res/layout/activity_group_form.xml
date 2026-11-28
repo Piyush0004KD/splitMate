@@ -31,10 +31,10 @@
             <com.google.android.material.button.MaterialButton android:id="@+id/select_members"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:text="Select friends" />
+                android:layout_marginTop="16dp" android:text="Select members (including Me)" />
             <TextView android:id="@+id/selected_members" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:padding="12dp"
-                android:text="No friends selected" android:textColor="?attr/colorOnSurfaceVariant" />
+                android:text="No members selected" android:textColor="?attr/colorOnSurfaceVariant" />
             <com.google.android.material.button.MaterialButton android:id="@+id/save_group"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="12dp" android:text="Create group" />
