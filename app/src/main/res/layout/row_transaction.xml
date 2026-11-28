@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+    android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+    <TextView android:id="@+id/transaction_icon" android:layout_width="42dp" android:layout_height="42dp"
+        android:gravity="center" android:text="↑" android:textSize="21sp" android:textStyle="bold"
+        android:background="?attr/colorSecondaryContainer" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:layout_marginStart="12dp">
+        <TextView android:id="@+id/transaction_description" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" />
+        <TextView android:id="@+id/transaction_meta" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="13sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/transaction_amount" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textStyle="bold" android:textSize="16sp" />
+    <ImageButton android:id="@+id/delete_transaction" android:layout_width="44dp" android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_delete"
+        android:contentDescription="Delete transaction" />
+</LinearLayout>

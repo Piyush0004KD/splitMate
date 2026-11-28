@@ -1,0 +1,5 @@
+<resources>
+    <color name="balance_positive">#2E7D32</color>
+    <color name="balance_negative">#C62828</color>
+    <color name="balance_neutral">#777777</color>
+</resources>
