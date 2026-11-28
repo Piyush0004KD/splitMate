@@ -118,7 +118,7 @@ public class GroupFormActivity extends AppCompatActivity {
         for (Friend friend : availableFriends) {
             if (selectedFriendIds.contains(friend.id)) names.add(friend.name);
         }
-        selectedText.setText(names.isEmpty() ? "No friends selected" : android.text.TextUtils.join(", ", names));
+        selectedText.setText(names.isEmpty() ? "No members selected" : android.text.TextUtils.join(", ", names));
     }
 
     private void showError(String title, Exception error) {

@@ -54,6 +54,7 @@ public class RoomV1MigrationTest {
 
             SplitMateDatabase migrated = Room.databaseBuilder(context, SplitMateDatabase.class, databaseName)
                     .addMigrations(GroupDatabaseMigration.MIGRATION_1_2)
+                    .addMigrations(GroupDatabaseMigration.MIGRATION_2_3)
                     .allowMainThreadQueries().build();
             try {
                 Friend preservedFriend = migrated.dao().getFriend((int) friendId);

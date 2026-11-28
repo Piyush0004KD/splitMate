@@ -83,6 +83,13 @@ public final class GroupDatabaseMigration {
         }
     };
 
+    public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE `friends` ADD COLUMN `is_self` INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
     private GroupDatabaseMigration() {}
 
     public static void installIntegrityGuards(@NonNull SupportSQLiteDatabase database) {

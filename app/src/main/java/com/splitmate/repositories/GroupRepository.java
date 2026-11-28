@@ -57,7 +57,16 @@ public class GroupRepository {
     }
 
     public void getFriends(Callback<List<Friend>> callback) {
-        execute(() -> friends.getAllFriends(), callback);
+        execute(() -> {
+            database.runInTransaction(() -> {
+                if (friends.getSelfFriend() == null) {
+                    Friend self = new Friend("Me");
+                    self.isSelf = true;
+                    friends.insertFriend(self);
+                }
+            });
+            return friends.getGroupCandidates();
+        }, callback);
     }
 
     public void createGroup(String name, String description, List<Integer> friendIds, Callback<Long> callback) {

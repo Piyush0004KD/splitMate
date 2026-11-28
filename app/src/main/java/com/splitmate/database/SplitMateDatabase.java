@@ -12,7 +12,7 @@ import com.splitmate.models.GroupSettlement;
 
 @Database(entities = {Friend.class, FriendTransaction.class, ExpenseGroup.class, GroupMember.class,
         GroupExpense.class, ExpenseAllocation.class, GroupSettlement.class},
-        version = 2, exportSchema = true)
+        version = 3, exportSchema = true)
 public abstract class SplitMateDatabase extends RoomDatabase {
     public abstract SplitMateDao dao();
     public abstract GroupDao groupDao();
