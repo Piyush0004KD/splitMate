@@ -1,18 +1,19 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical" android:background="@color/app_background">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
         android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/app_background"
         app:navigationIcon="@drawable/ic_arrow_back" app:title="Add expense" />
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
         android:layout_weight="1" android:fillViewport="true">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="24dp">
+            android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="24dp">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:paddingTop="8dp" android:paddingBottom="4dp"
+                android:paddingTop="8dp" android:paddingBottom="8dp"
                 android:text="Add an expense and choose how to split it."
-                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
+                android:textColor="@color/secondary_text" android:textSize="14sp" />
             <com.google.android.material.textfield.TextInputLayout android:id="@+id/title_layout"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="8dp" android:hint="Expense title" app:boxBackgroundMode="outline">
@@ -20,47 +21,49 @@
                     android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
                 android:hint="Description (optional)" app:boxBackgroundMode="outline">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/description"
                     android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" />
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.textfield.TextInputLayout android:id="@+id/amount_layout"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:hint="Total amount (₹)" app:boxBackgroundMode="outline">
+                android:layout_marginTop="12dp" android:hint="Total amount (₹)" app:boxBackgroundMode="outline">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/amount"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:inputType="numberDecimal" android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:text="Paid by" android:textStyle="bold" />
+                android:layout_marginTop="16dp" android:text="Paid by" android:textColor="@color/primary_text" android:textStyle="bold" />
             <Spinner android:id="@+id/payer" android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" />
             <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
                 android:hint="Date (YYYY-MM-DD)" app:boxBackgroundMode="outline">
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/date"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:singleLine="true" />
             </com.google.android.material.textfield.TextInputLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:text="Category" android:textStyle="bold" />
+                android:layout_marginTop="16dp" android:text="Category" android:textColor="@color/primary_text" android:textStyle="bold" />
             <Spinner android:id="@+id/category" android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:text="Split method" android:textStyle="bold" />
+                android:layout_marginTop="16dp" android:text="Split method" android:textColor="@color/primary_text" android:textStyle="bold" />
             <Spinner android:id="@+id/split_method" android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:text="Participants"
-                android:textSize="20sp" android:textStyle="bold" />
+                android:layout_marginTop="20dp" android:text="Participants"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/primary_text" />
             <LinearLayout android:id="@+id/participants" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:orientation="vertical" />
+                android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="4dp" />
             <TextView android:id="@+id/allocation_status" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:paddingVertical="8dp" />
+                android:layout_height="wrap_content" android:paddingVertical="8dp"
+                android:textColor="@color/secondary_text" />
             <com.google.android.material.button.MaterialButton android:id="@+id/save_expense"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:text="Save expense" />
+                android:layout_marginTop="12dp" android:text="Save expense"
+                android:backgroundTint="@color/primary_purple" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

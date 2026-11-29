@@ -1,32 +1,41 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical" android:background="@color/app_background">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
         android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/app_background"
         app:navigationIcon="@drawable/ic_arrow_back" app:title="Member balance" />
     <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginHorizontal="16dp"
         android:layout_marginTop="12dp" android:layout_marginBottom="16dp"
-        app:cardUseCompatPadding="true">
+        app:cardUseCompatPadding="true" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+        app:cardBackgroundColor="@color/card_background" app:strokeColor="@color/light_purple"
+        app:strokeWidth="1dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:padding="16dp">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Balance summary" android:textSize="18sp" android:textStyle="bold" />
+                android:text="Balance summary" android:textSize="18sp" android:textStyle="bold"
+                android:textColor="@color/primary_text" />
             <TextView android:id="@+id/balance_summary" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="15sp" />
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="15sp"
+                android:textColor="@color/secondary_text" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:paddingHorizontal="16dp" android:paddingBottom="4dp" android:text="Relevant expenses"
-        android:textSize="20sp" android:textStyle="bold" />
+        android:paddingHorizontal="16dp" android:paddingBottom="6dp" android:text="Relevant expenses"
+        android:textSize="18sp" android:textStyle="bold" android:textColor="@color/primary_text" />
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
         android:layout_weight="1">
         <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="16dp" app:cardUseCompatPadding="true">
+            android:layout_marginBottom="16dp" app:cardUseCompatPadding="true"
+            app:cardCornerRadius="16dp" app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/card_background" app:strokeColor="@color/light_purple"
+            app:strokeWidth="1dp">
             <TextView android:id="@+id/relevant_expenses" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:padding="16dp" android:textSize="14sp" />
+                android:layout_height="wrap_content" android:padding="16dp" android:textSize="14sp"
+                android:textColor="@color/primary_text" />
         </com.google.android.material.card.MaterialCardView>
     </ScrollView>
 </LinearLayout>

@@ -1,9 +1,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical" android:background="@color/app_background">
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
         android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/app_background"
         app:navigationIcon="@drawable/ic_arrow_back" app:title="Group" />
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
         android:layout_weight="1" android:fillViewport="true">
@@ -11,50 +12,61 @@
             android:orientation="vertical" android:paddingBottom="24dp">
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp" android:layout_marginTop="12dp"
-                android:layout_marginBottom="8dp" app:cardUseCompatPadding="true">
+                android:layout_marginHorizontal="16dp" android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp" app:cardUseCompatPadding="true"
+                app:cardCornerRadius="16dp" app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeColor="@color/light_purple" app:strokeWidth="1dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:padding="18dp">
                     <TextView android:id="@+id/group_description" android:layout_width="match_parent"
                         android:layout_height="wrap_content" android:textSize="14sp"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:textColor="@color/secondary_text" />
                     <TextView android:id="@+id/group_total" android:layout_width="match_parent"
                         android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                        android:textSize="16sp" android:textStyle="bold" />
+                        android:textSize="16sp" android:textStyle="bold"
+                        android:textColor="@color/primary_text" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:paddingHorizontal="12dp">
+                android:orientation="horizontal" android:paddingHorizontal="16dp">
                 <com.google.android.material.button.MaterialButton android:id="@+id/add_member"
                     style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="4dp" android:layout_weight="1"
-                    android:text="Add member" />
+                    android:layout_marginEnd="6dp" android:layout_weight="1"
+                    android:text="Add member" app:strokeColor="@color/primary_purple"
+                    android:textColor="@color/primary_purple" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/add_expense"
                     android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="4dp" android:layout_weight="1"
-                    android:text="Add expense" />
+                    android:layout_marginStart="6dp" android:layout_weight="1"
+                    android:text="Add expense" android:backgroundTint="@color/primary_purple" />
             </LinearLayout>
             <com.google.android.material.button.MaterialButton android:id="@+id/open_settlements"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp" android:layout_marginTop="4dp"
-                android:text="Add settlement details" />
+                android:layout_marginHorizontal="16dp" android:layout_marginTop="8dp"
+                android:text="Settlement details" app:strokeColor="@color/primary_purple"
+                android:textColor="@color/primary_purple" />
             <com.google.android.material.button.MaterialButton android:id="@+id/archive_group"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp" android:text="Archive group" />
+                android:layout_marginHorizontal="16dp" android:layout_marginTop="4dp"
+                android:text="Archive group" app:strokeColor="@color/expense_red"
+                android:textColor="@color/expense_red" />
             <TextView android:id="@+id/members_title" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:paddingHorizontal="16dp"
-                android:paddingTop="16dp" android:paddingBottom="4dp" android:text="Members"
-                android:textSize="20sp" android:textStyle="bold" />
+                android:paddingTop="20dp" android:paddingBottom="6dp" android:text="Members"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/primary_text" />
             <LinearLayout android:id="@+id/members_container" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:orientation="vertical" />
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingHorizontal="4dp" />
             <TextView android:id="@+id/expenses_title" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:paddingHorizontal="16dp"
-                android:paddingTop="20dp" android:paddingBottom="4dp" android:text="Expense history"
-                android:textSize="20sp" android:textStyle="bold" />
+                android:paddingTop="24dp" android:paddingBottom="6dp" android:text="Expense history"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/primary_text" />
             <LinearLayout android:id="@+id/expenses_container" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:orientation="vertical" />
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingHorizontal="4dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -9,8 +9,8 @@ import androidx.appcompat.widget.PopupMenu;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.splitmate.R;
@@ -27,13 +27,15 @@ public class MainActivity extends AppCompatActivity {
     private final android.os.Handler mainHandler = new android.os.Handler();
     private BalanceRepository repository;
     private GroupRepository groupRepository;
+    private LocalAccountStore accountStore;
     private HomeAdapter adapter;
-    private TextView owedTotal, oweTotal;
+    private TextView owedTotal, oweTotal, netTotal, netSubtitle, userNameText;
     private RecyclerView friendsList;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (!new LocalAccountStore(this).isSignedIn()) {
+        accountStore = new LocalAccountStore(this);
+        if (!accountStore.isSignedIn()) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
             return;
@@ -41,12 +43,38 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         repository = new BalanceRepository(getApplicationContext());
         groupRepository = new GroupRepository(getApplicationContext());
+
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+
         findViewById(R.id.profile_button).setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
+
+        findViewById(R.id.notification_button).setOnClickListener(v ->
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Notifications")
+                        .setMessage("You are all caught up! No pending payment requests.")
+                        .setPositiveButton("OK", null)
+                        .show());
+
+        userNameText = findViewById(R.id.user_name_text);
+        String email = accountStore.currentEmail();
+        if (email != null && !email.isEmpty()) {
+            String username = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
+            userNameText.setText(username.substring(0, 1).toUpperCase(Locale.ROOT) + username.substring(1));
+        }
+
         owedTotal = findViewById(R.id.owed_total);
         oweTotal = findViewById(R.id.owe_total);
+        netTotal = findViewById(R.id.net_total);
+        netSubtitle = findViewById(R.id.net_subtitle);
+
+        // Quick Actions
+        findViewById(R.id.action_add_expense).setOnClickListener(v -> showAddOptions(findViewById(R.id.action_add_expense)));
+        findViewById(R.id.action_create_group).setOnClickListener(v -> startActivity(new Intent(this, GroupFormActivity.class)));
+        findViewById(R.id.action_add_friend).setOnClickListener(v -> showAddFriendDialog());
+        findViewById(R.id.action_settle_up).setOnClickListener(v -> startActivity(new Intent(this, GroupsActivity.class)));
+
         friendsList = findViewById(R.id.friends_list);
         friendsList.setLayoutManager(new LinearLayoutManager(this));
         adapter = new HomeAdapter(this, new HomeAdapter.Listener() {
@@ -64,21 +92,52 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         friendsList.setAdapter(adapter);
-        FloatingActionButton add = findViewById(R.id.add_friend);
-        add.setOnClickListener(v -> showAddOptions(add));
+
+        // Bottom Navigation
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        bottomNav.setSelectedItemId(R.id.nav_home);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                return true;
+            } else if (id == R.id.nav_groups) {
+                startActivity(new Intent(this, GroupsActivity.class));
+                return true;
+            } else if (id == R.id.nav_friends) {
+                showAddFriendDialog();
+                return true;
+            } else if (id == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                return true;
+            }
+            return false;
+        });
     }
 
     @Override protected void onResume() {
         super.onResume();
         loadFriends();
         loadGroups();
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        if (bottomNav != null) bottomNav.setSelectedItemId(R.id.nav_home);
     }
 
     private void loadFriends() {
         repository.getFriends(friends -> mainHandler.post(() -> {
             adapter.submitFriends(friends);
-            owedTotal.setText(String.format(Locale.getDefault(), "%.2f", BalanceCalculator.totalOwedToMe(friends)));
-            oweTotal.setText(String.format(Locale.getDefault(), "%.2f", BalanceCalculator.totalIOwe(friends)));
+            double owed = BalanceCalculator.totalOwedToMe(friends);
+            double owe = BalanceCalculator.totalIOwe(friends);
+            double net = owed - owe;
+            owedTotal.setText(String.format(Locale.getDefault(), "%.2f", owed));
+            oweTotal.setText(String.format(Locale.getDefault(), "%.2f", owe));
+            netTotal.setText(String.format(Locale.getDefault(), "₹%.2f", net));
+            if (net > 0) {
+                netSubtitle.setText(String.format(Locale.getDefault(), "Overall you are owed ₹%.2f", net));
+            } else if (net < 0) {
+                netSubtitle.setText(String.format(Locale.getDefault(), "Overall you owe ₹%.2f", Math.abs(net)));
+            } else {
+                netSubtitle.setText("All balances settled up");
+            }
         }));
     }
 
@@ -121,7 +180,7 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    private void showAddOptions(FloatingActionButton anchor) {
+    private void showAddOptions(android.view.View anchor) {
         PopupMenu menu = new PopupMenu(this, anchor);
         MenuItem addFriend = menu.getMenu().add("Add friend");
         addFriend.setOnMenuItemClickListener(item -> {
