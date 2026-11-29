@@ -214,6 +214,6 @@
         android:contentDescription="Add friend or group"
         app:backgroundTint="@color/primary"
         app:tint="@color/on_primary"
-        app:srcCompat="@android:drawable/ic_menu_add" />
+        app:srcCompat="@drawable/ic_add" />
 
 </LinearLayout>
