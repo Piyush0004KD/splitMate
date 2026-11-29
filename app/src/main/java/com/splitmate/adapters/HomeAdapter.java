@@ -132,28 +132,78 @@ public class HomeAdapter extends RecyclerView.Adapter<HomeAdapter.HomeHolder> {
     }
 
     private View createGroupsHeader(ViewGroup parent) {
-        TextView title = new TextView(parent.getContext());
-        title.setText("Groups");
-        title.setTextSize(18);
-        title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setPadding(dp(16), dp(12), dp(16), dp(8));
-        return title;
+        return createSectionHeader(parent, "Groups");
     }
 
     private View createSectionHeader(ViewGroup parent, String titleText) {
+
         TextView title = new TextView(parent.getContext());
+
         title.setText(titleText);
         title.setTextSize(18);
-        title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setPadding(dp(16), dp(12), dp(16), dp(8));
+
+        title.setTextColor(context.getColor(R.color.text_primary));
+
+        title.setTypeface(
+                android.graphics.Typeface.create(
+                        "sans-serif-medium",
+                        android.graphics.Typeface.NORMAL
+                )
+        );
+
+        title.setPadding(dp(8), dp(16), dp(8), dp(10));
+
+        androidx.core.view.ViewCompat.setAccessibilityHeading(title, true);
+
         return title;
     }
 
     private View createEmptyRow(ViewGroup parent, String message) {
+
         TextView empty = new TextView(parent.getContext());
+
         empty.setText(message);
-        empty.setPadding(dp(16), dp(8), dp(16), dp(12));
         empty.setTextSize(14);
+
+        empty.setTextColor(
+                context.getColor(R.color.text_secondary)
+        );
+
+        empty.setGravity(android.view.Gravity.CENTER);
+
+        empty.setPadding(
+                dp(20),
+                dp(24),
+                dp(20),
+                dp(24)
+        );
+
+        android.graphics.drawable.GradientDrawable background =
+                new android.graphics.drawable.GradientDrawable();
+
+        background.setColor(
+                context.getColor(R.color.surface)
+        );
+
+        background.setCornerRadius(dp(18));
+
+        background.setStroke(
+                dp(1),
+                context.getColor(R.color.outline)
+        );
+
+        empty.setBackground(background);
+
+        RecyclerView.LayoutParams params =
+                new RecyclerView.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                );
+
+        params.setMargins(dp(4), dp(4), dp(4), dp(8));
+
+        empty.setLayoutParams(params);
+
         return empty;
     }
 

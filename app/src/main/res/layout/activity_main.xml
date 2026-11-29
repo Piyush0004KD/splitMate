@@ -1,52 +1,219 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:paddingTop="8dp">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:orientation="vertical"
+    android:paddingTop="8dp">
+
+    <!-- Top App Bar -->
+
     <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar" android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize" app:title="Balance Manager"
-        app:titleCentered="true" />
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/app_background"
+        app:title="SplitMate"
+        app:titleCentered="false"
+        app:titleTextColor="@color/text_primary" />
+
+    <!-- Account Button -->
+
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/profile_button" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_gravity="end"
-        android:layout_marginEnd="12dp" android:text="My account / QR"
-        style="@style/Widget.Material3.Button.TextButton" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:padding="12dp">
+        android:id="@+id/profile_button"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginEnd="16dp"
+        android:minHeight="48dp"
+        android:text="My account / QR"
+        android:textAllCaps="false"
+        android:textColor="@color/primary" />
+
+    <!-- Dashboard Heading -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:text="Your overview"
+        android:textColor="@color/text_primary"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="20dp"
+        android:text="Manage your shared expenses"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <!-- Balance Cards -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="20dp"
+        android:orientation="horizontal">
+
+        <!-- Money Receivable -->
+
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:layout_margin="4dp" app:cardUseCompatPadding="true">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical" android:gravity="center" android:padding="16dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Owed to Me" android:textStyle="bold" android:textSize="14sp" />
-                <TextView android:id="@+id/owed_total" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                    android:text="0.00" android:textColor="@color/balance_positive"
-                    android:textSize="20sp" android:textStyle="bold" />
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            app:cardBackgroundColor="@color/positive_background"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="128dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="↙"
+                    android:textColor="@color/balance_positive"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="You receive"
+                    android:textColor="@color/balance_positive"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/owed_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="0.00"
+                    android:textColor="@color/balance_positive"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Money Payable -->
+
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:layout_margin="4dp" app:cardUseCompatPadding="true">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical" android:gravity="center" android:padding="16dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="I Owe" android:textStyle="bold" android:textSize="14sp" />
-                <TextView android:id="@+id/owe_total" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                    android:text="0.00" android:textColor="@color/balance_negative"
-                    android:textSize="20sp" android:textStyle="bold" />
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            app:cardBackgroundColor="@color/negative_background"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="128dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="↗"
+                    android:textColor="@color/balance_negative"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="You owe"
+                    android:textColor="@color/balance_negative"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/owe_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="0.00"
+                    android:textColor="@color/balance_negative"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
+
     </LinearLayout>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <androidx.recyclerview.widget.RecyclerView android:id="@+id/friends_list"
-            android:layout_width="match_parent" android:layout_height="match_parent"
-            android:clipToPadding="false" android:paddingBottom="88dp" />
+
+    <!-- Friends and Groups Heading -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="12dp"
+        android:text="Friends &amp; Groups"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- Existing Friends and Groups List -->
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/friends_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp" />
+
     </FrameLayout>
+
+    <!-- Add Button -->
+
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/add_friend" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="end" android:layout_margin="20dp"
-        android:contentDescription="Add friend or group" app:srcCompat="@android:drawable/ic_menu_add" />
+        android:id="@+id/add_friend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_margin="20dp"
+        android:contentDescription="Add friend or group"
+        app:backgroundTint="@color/primary"
+        app:tint="@color/on_primary"
+        app:srcCompat="@drawable/ic_add" />
+
 </LinearLayout>

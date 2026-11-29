@@ -1,22 +1,84 @@
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginHorizontal="12dp" android:layout_marginVertical="5dp"
-    android:clickable="true" android:focusable="true" app:cardUseCompatPadding="false">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
-        <com.google.android.material.textview.MaterialTextView android:id="@+id/avatar"
-            android:layout_width="44dp" android:layout_height="44dp" android:gravity="center"
-            android:text="A" android:textStyle="bold" android:textSize="18sp"
-            android:background="?attr/colorSecondaryContainer" android:importantForAccessibility="no" />
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="14dp">
-            <TextView android:id="@+id/friend_name" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" />
-            <TextView android:id="@+id/friend_balance" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="14sp" />
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="6dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/surface"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:cardUseCompatPadding="false"
+    app:strokeColor="@color/outline"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="84dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <!-- Friend Avatar -->
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/avatar"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_friend_avatar"
+            android:gravity="center"
+            android:textColor="@color/on_primary_container"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:importantForAccessibility="no"
+            tools:text="P" />
+
+        <!-- Friend Information -->
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/friend_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Piyush" />
+
+            <TextView
+                android:id="@+id/friend_balance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/balance_positive"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium"
+                tools:text="Owes you: 1200.00" />
+
         </LinearLayout>
-        <ImageView android:layout_width="24dp" android:layout_height="24dp"
-            android:src="@drawable/ic_chevron_right" android:contentDescription="Open friend" />
+
+        <!-- Navigation Arrow -->
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_chevron_right"
+            android:tint="@color/text_secondary"
+            android:importantForAccessibility="no" />
+
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

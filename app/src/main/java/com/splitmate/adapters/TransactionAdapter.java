@@ -36,18 +36,73 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         return new TransactionHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.row_transaction, parent, false));
     }
 
-    @Override public void onBindViewHolder(@NonNull TransactionHolder holder, int position) {
+    @Override
+    public void onBindViewHolder(
+            @NonNull TransactionHolder holder,
+            int position) {
+
         FriendTransaction tx = transactions.get(position);
+
         boolean given = tx.type == FriendTransaction.GIVEN;
-        int color = context.getColor(given ? R.color.balance_positive : R.color.balance_negative);
-        holder.icon.setText(given ? "↑" : "↓");
+
+        int color = context.getColor(
+                given
+                        ? R.color.balance_positive
+                        : R.color.balance_negative
+        );
+
+        int backgroundColor = context.getColor(
+                given
+                        ? R.color.positive_background
+                        : R.color.negative_background
+        );
+
+        // Transaction icon
+
+        holder.icon.setText(given ? "\u2197" : "\u2199");
+
         holder.icon.setTextColor(color);
-        holder.description.setText(tx.description == null || tx.description.isEmpty()
-                ? (given ? "Given" : "Received") : tx.description);
-        holder.meta.setText((given ? "Money given" : "Money received") + " · " + formatDate(tx.date));
-        holder.amount.setText(String.format(Locale.getDefault(), "%s%.2f", given ? "+" : "-", tx.amount));
+
+        holder.icon.setBackgroundTintList(
+                android.content.res.ColorStateList.valueOf(
+                        backgroundColor
+                )
+        );
+
+        // Transaction description
+
+        holder.description.setText(
+                tx.description == null || tx.description.isEmpty()
+                        ? (given ? "Given" : "Received")
+                        : tx.description
+        );
+
+        // Transaction information
+
+        holder.meta.setText(
+                (given ? "Money given" : "Money received")
+                        + " \u00B7 "
+                        + formatDate(tx.date)
+        );
+
+        // Transaction amount
+
+        holder.amount.setText(
+                String.format(
+                        Locale.getDefault(),
+                        "%s%.2f",
+                        given ? "+" : "-",
+                        tx.amount
+                )
+        );
+
         holder.amount.setTextColor(color);
-        holder.delete.setOnClickListener(v -> listener.onDelete(tx));
+
+        // Delete transaction
+
+        holder.delete.setOnClickListener(
+                v -> listener.onDelete(tx)
+        );
     }
 
     private String formatDate(String rawDate) {
