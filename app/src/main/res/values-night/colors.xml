@@ -1,5 +1,15 @@
 <resources>
-    <color name="balance_positive">#81C784</color>
-    <color name="balance_negative">#EF9A9A</color>
-    <color name="balance_neutral">#B0B0B0</color>
+    <color name="primary_purple">#8B6CE0</color>
+    <color name="dark_purple">#7652D6</color>
+    <color name="light_purple">#2D2644</color>
+    <color name="app_background">#121019</color>
+    <color name="card_background">#1E1A29</color>
+    <color name="white">#FFFFFF</color>
+    <color name="primary_text">#F0EEF8</color>
+    <color name="secondary_text">#A5A1B8</color>
+    <color name="success_green">#34C792</color>
+    <color name="expense_red">#FF6B81</color>
+    <color name="balance_positive">#34C792</color>
+    <color name="balance_negative">#FF6B81</color>
+    <color name="balance_neutral">#A5A1B8</color>
 </resources>
