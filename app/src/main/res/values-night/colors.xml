@@ -1,5 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="balance_positive">#81C784</color>
-    <color name="balance_negative">#EF9A9A</color>
-    <color name="balance_neutral">#B0B0B0</color>
+
+    <!-- Brand Colors -->
+    <color name="primary">#6EE7B7</color>
+    <color name="on_primary">#052E24</color>
+    <color name="primary_container">#064E3B</color>
+    <color name="on_primary_container">#D1FAE5</color>
+    <color name="secondary">#A5B4FC</color>
+    <color name="on_secondary">#1E1B4B</color>
+
+    <!-- Background and Surface -->
+    <color name="app_background">#0F172A</color>
+    <color name="surface">#1E293B</color>
+    <color name="surface_variant">#334155</color>
+    <color name="outline">#475569</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+
+    <!-- Balance Colors -->
+    <color name="balance_positive">#6EE7B7</color>
+    <color name="balance_negative">#FCA5A5</color>
+    <color name="balance_neutral">#94A3B8</color>
+
+    <!-- Balance Card Backgrounds -->
+    <color name="positive_background">#064E3B</color>
+    <color name="negative_background">#450A0A</color>
+
 </resources>
